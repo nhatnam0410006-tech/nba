@@ -1,0 +1,54 @@
+name: Cập nhật NBA
+
+on:
+  schedule: # giờ UTC; giờ Việt Nam = UTC + 7
+    - cron: "47 7 * * *"  # 14:47, lượt chính
+    - cron: "17 10 * * *" # 17:17, lượt dự phòng: tự dừng sớm nếu dữ liệu đã đủ
+  workflow_dispatch: # nút "Run workflow" để chạy tay
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: nba
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet nba_api brotli
+      - name: Nạp dữ liệu
+        id: data
+        run: python scripts/update.py ${{ github.event_name == 'schedule' && '--auto' || '' }}
+      - name: Lưu dữ liệu
+        if: steps.data.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site
+          git diff --cached --quiet || git commit -m "Cập nhật dữ liệu"
+          git push
+      - uses: actions/configure-pages@v6
+        if: steps.data.outputs.changed == 'true'
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.data.outputs.changed == 'true'
+        with:
+          path: site
+      - id: deploy
+        if: steps.data.outputs.changed == 'true'
+        uses: actions/deploy-pages@v5

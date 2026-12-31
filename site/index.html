@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NBA từng hiệp</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1d428a"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0b1533;--pan:#13214a;--ink:#f3f6ff;--mut:#aab6d8;--line:#2a3a6b;--red:#d3203f;--a:#ff6b7f;--b:#6fb1ff;--heat:#3f7be0}
+*{box-sizing:border-box;min-width:0}body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;line-height:1.1}p{margin:0}h2{font-size:30px}h3{font-size:25px}
+.w{max-width:1200px;margin:auto;padding:0 16px}.s{color:var(--mut);font-size:15px}
+button{font:500 15px Barlow,sans-serif;color:var(--ink);cursor:pointer;min-height:44px;border-radius:9px;border:1px solid var(--line);background:none;padding:6px 14px}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:8px;overflow-x:auto;padding:3px}.row button{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:#1d428a;border-bottom:5px solid var(--red);padding:18px 0 14px}h1{font-size:34px}header .s{color:#dbe5ff}
+#days{margin-top:12px}#days button{border-color:#ffffff66}#days [aria-pressed=true]{background:#fff;color:#12305f;font-weight:600}
+#games{margin-top:8px}#games button{text-align:left;min-width:124px;background:#12305f;border-color:#12305f}#games b{display:block;font:700 20px/1.2 "Barlow Condensed",sans-serif}#games [aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.bd{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;font:700 23px "Barlow Condensed",sans-serif;border:3px solid #fff;flex:none}
+#hero{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:24px 0 6px;text-align:center}#hero .big{font-size:28px;font-weight:700;margin-top:6px}#hero .t{font:700 34px/1 "Barlow Condensed",sans-serif}
+#warn{background:#4a3410;border-radius:9px;padding:10px 14px;margin:12px 0}
+section{padding:22px 0}.head{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:end}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--pan)}.seg button{border:0;padding:4px 12px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}.ch>div{text-align:center}.p{display:flex;align-items:end;justify-content:center;gap:6px;height:190px;border-bottom:2px solid var(--line)}
+.p span{flex:1;max-width:74px;border-radius:5px 5px 0 0;position:relative}.p em{position:absolute;top:-25px;left:-8px;right:-8px;font:700 18px "Barlow Condensed",sans-serif}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:32px}
+.tm{display:flex;align-items:center;gap:12px;margin-bottom:12px}.tm .bd{width:48px;height:48px;font-size:18px;border-width:2px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:16px}caption{text-align:left;font-size:15px;padding-bottom:4px}
+th,td{padding:5px 2px;text-align:center;border:2px solid var(--bg);font-variant-numeric:tabular-nums}thead th{font-weight:500;font-size:13px;color:var(--mut);padding:1px}th:first-child{width:92px;text-align:left;font-weight:500}td{font-size:17px}.tot{font-weight:600}.me th:first-child{font-weight:600}.me th small,tr th small{color:var(--mut);font-weight:400;font-size:13px}
+.r{display:inline-block;font-weight:600;border-radius:5px;padding:0 8px;margin-right:6px}.W{background:#1f7a4d}.L{background:#8d2338}
+.both th,.both td{font-weight:600;color:#ffd166;border-top:2px solid var(--mut)}
+.note{background:var(--pan);border-radius:12px;padding:16px 18px;margin-top:18px}.note p+p{margin-top:8px}.note h4{margin:0 0 6px;font:700 20px "Barlow Condensed",sans-serif}
+.sc{display:flex;gap:6px;height:14px;margin:10px 0 4px}.sc i{border-radius:7px}
+footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--mut);font-size:14px}
+</style></head><body>
+<header><div class="w"><h1>NBA từng hiệp</h1><p class="s" id="up">Đang tải dữ liệu…</p><div class="row" id="days" role="group" aria-label="Chọn ngày"></div><div class="row" id="games" role="group" aria-label="Chọn trận"></div></div></header>
+<main class="w"><div id="hero"></div><div id="warn" hidden></div>
+<section><div class="head"><h2>So sánh điểm từng hiệp</h2><div class="seg" id="side" role="group" aria-label="Loại điểm"><button data-v="q">Ghi được</button><button data-v="r">Để thủng</button></div></div><div id="chart"></div></section>
+<section class="two" id="teams"></section>
+<section id="h2h"></section></main>
+<footer><div class="w"><p>Ô càng sáng, điểm trong hiệp đó càng cao. Mọi ngày giờ theo giờ Việt Nam (GMT+7). Trận sân trung lập chỉ tính ở chế độ “Tổng hợp”.</p><p>Nguồn: NBA.com (qua nba_api), dự phòng ESPN và <a style="color:inherit" href="https://github.com/sportsdataverse/hoopR-nba-data">SportsDataverse</a> (CC BY 4.0). Tổng các hiệp của từng trận đã được đối chiếu với tỉ số chung cuộc.</p></div></footer>
+<script>{
+const N={ATL:['Hawks','#c8102e'],BKN:['Nets','#2b2b2b'],BOS:['Celtics','#007a33'],CHA:['Hornets','#00788c'],CHI:['Bulls','#ba0c2f'],CLE:['Cavaliers','#860038'],DAL:['Mavericks','#0053bc'],DEN:['Nuggets','#0e2240'],DET:['Pistons','#1d42ba'],GSW:['Warriors','#1d428a'],HOU:['Rockets','#ba0c2f'],IND:['Pacers','#002d62'],LAC:['Clippers','#0c2340'],LAL:['Lakers','#552583'],MEM:['Grizzlies','#3f5a8c'],MIA:['Heat','#98002e'],MIL:['Bucks','#00471b'],MIN:['Timberwolves','#236192'],NOP:['Pelicans','#0c2340'],NYK:['Knicks','#006bb6'],OKC:['Thunder','#0072ce'],ORL:['Magic','#0077c0'],PHI:['76ers','#006bb6'],PHX:['Suns','#5b2b82'],POR:['Trail Blazers','#c8102e'],SAC:['Kings','#5a2d81'],SAS:['Spurs','#4b5357'],TOR:['Raptors','#b3122d'],UTA:['Jazz','#4e2a84'],WAS:['Wizards','#c8102e']};
+const MODE={all:'Tổng hợp',home:'Sân nhà',away:'Sân khách'},MT={all:'5 trận gần nhất',home:'5 trận sân nhà gần nhất',away:'5 trận sân khách gần nhất'},Q=[0,1,2,3];
+const $=i=>document.getElementById(i),sum=a=>a.reduce((x,y)=>x+y,0),f=x=>x.toFixed(1).replace('.',','),nm=t=>N[t][0],bd=t=>`<span class="bd" style="background:${N[t][1]}">${t}</span>`,pad=x=>String(x).padStart(2,'0');
+// Giờ Việt Nam cố định UTC+7, không phụ thuộc múi giờ của máy
+const vn=ms=>new Date(ms+7*36e5),key=ms=>vn(ms).toISOString().slice(0,10),dm=k=>k.slice(8)+'/'+k.slice(5,7),hm=ms=>vn(ms).toISOString().slice(11,16),full=ms=>{const k=key(ms);return `${hm(ms)} ngày ${dm(k)}/${k.slice(0,4)}`};
+const TH=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const ok=t=>Object.hasOwn(N,t),G=r=>({ms:Date.parse(r[0]),a:r[1],h:r[2],aq:r[3].map(Number),hq:r[4].map(Number),ty:r[5],n:r[6]});
+let S,NX,H=null,day,cur,side='q',mode={},more=5;
+const view=(g,t)=>{const h=g.h===t;return{ms:g.ms,t,o:h?g.a:g.h,h,n:g.n,ty:g.ty,q:h?g.hq:g.aq,r:h?g.aq:g.hq}};
+const pick=(t,m)=>{const L=[];for(let i=S.length-1;i>=0&&L.length<5;i--){const g=S[i];if(g.a!==t&&g.h!==t)continue;if(m!=='all'&&(g.n||(m==='home')!==(g.h===t)))continue;L.push(view(g,t))}return L};
+const avg=(L,k,i)=>sum(L.map(g=>g[k][i]))/L.length,sd=a=>{const m=sum(a)/a.length;return Math.sqrt(sum(a.map(x=>(x-m)**2))/a.length)};
+const td=v=>`<td style="background:color-mix(in srgb,var(--heat) ${Math.max(0,Math.min(90,(v-14)*3.6))}%,var(--pan))">${v}</td>`;
+const where=g=>g.n?'trung lập':g.h?'nhà':'khách',opp=g=>g.n?'trung lập':g.h?'khách':'nhà';
+const table=g=>{const W=sum(g.q)>sum(g.r),hd=g.q.map((_,i)=>i<4?'Q'+(i+1):'OT'+(i-3)),ln=(t,w,q,c)=>`<tr class="${c}"><th scope="row">${t} <small>${w}</small></th>${q.map(td).join('')}<td class="tot">${sum(q)}</td></tr>`;
+return `<table><caption><span class="r ${W?'W':'L'}">${W?'Thắng':'Thua'}</span>${nm(g.t)} ${g.h||g.n?'gặp':'đến sân'} ${nm(g.o)}, ${full(g.ms)}${g.ty===3?', playoffs':g.ty===5?', play-in':''}</caption><thead><tr><th scope="col">Đội</th>${hd.map(x=>`<th scope="col">${x}</th>`).join('')}<th scope="col">Tổng</th></tr></thead><tbody>${ln(g.t,where(g),g.q,'me')}${ln(g.o,opp(g),g.r,'')}<tr class="both"><th scope="row">Hai đội</th>${g.q.map((v,i)=>`<td>${v+g.r[i]}</td>`).join('')}<td>${sum(g.q)+sum(g.r)}</td></tr></tbody></table>`};
+const means=(L,a='Ghi được',b='Để thủng')=>`<table><caption>Trung bình ${L.length} trận</caption><thead><tr><th scope="col"></th>${Q.map(i=>`<th scope="col">Q${i+1}</th>`).join('')}<th scope="col">Cả trận</th></tr></thead><tbody>${[[a,'q'],[b,'r']].map(([x,k])=>`<tr><th scope="row">${x}</th>${Q.map(i=>`<td>${f(avg(L,k,i))}</td>`).join('')}<td class="tot">${f(sum(L.map(g=>sum(g[k])))/L.length)}</td></tr>`).join('')}<tr class="both"><th scope="row">Hai đội</th>${Q.map(i=>`<td>${f(avg(L,'q',i)+avg(L,'r',i))}</td>`).join('')}<td>${f(sum(L.map(g=>sum(g.q)+sum(g.r)))/L.length)}</td></tr></tbody></table>`;
+const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' và '+a.at(-1);
+const notes=(t,L,m)=>{const n=L.length,P=[];if(n<3)return `<p>Mới có ${n} trận ở chế độ này nên chưa đủ dữ liệu để nhận xét.</p>`;
+const A=Q.map(i=>avg(L,'q',i)),R=Q.map(i=>avg(L,'r',i)),mx=Math.max(...A),mn=Math.min(...A),E=x=>Q.filter(i=>Math.abs(A[i]-x)<.05).map(i=>'Q'+(i+1));
+P.push(mx-mn<1.5?`Điểm trung bình bốn hiệp khá đều, từ ${f(mn)} đến ${f(mx)}.`:`Ghi nhiều nhất ở ${join(E(mx))} (trung bình ${f(mx)}) và ít nhất ở ${join(E(mn))} (${f(mn)}).`);
+const net=Q.map(i=>A[i]-R[i]),bi=net.indexOf(Math.max(...net)),wi=net.indexOf(Math.min(...net));
+P.push(net[bi]<=0?`Không thắng điểm trung bình ở hiệp nào; kém nhất ở Q${wi+1} (${f(net[wi])}).`:net[wi]>=0?`Không thua điểm trung bình ở hiệp nào; vượt trội nhất ở Q${bi+1} (+${f(net[bi])}).`:`So với đối thủ, tốt nhất ở Q${bi+1} (+${f(net[bi])}) và kém nhất ở Q${wi+1} (${f(net[wi])}).`);
+const D=Q.map(i=>sd(L.map(g=>g.q[i]))),st=D.indexOf(Math.min(...D)),va=D.indexOf(Math.max(...D)),rg=i=>{const v=L.map(g=>g.q[i]);return `${Math.min(...v)}–${Math.max(...v)}`};
+P.push(`Q${st+1} ổn định nhất, dao động ${rg(st)} điểm. Q${va+1} biến động nhất, dao động ${rg(va)} điểm.`);
+let best={c:0};for(const i of Q){const v=L.map(g=>g.q[i]);for(const lo of v){const c=v.filter(x=>x>=lo&&x<=lo+4),hi=Math.max(...c);if(c.length>best.c||c.length===best.c&&hi-lo<best.hi-best.lo)best={c:c.length,i,lo,hi}}}
+if(best.c>=3)P.push(`Điểm tương đồng: ${best.c}/${n} trận có điểm Q${best.i+1} ${best.lo===best.hi?`đúng ${best.lo}`:`trong khoảng ${best.lo}–${best.hi}`}.`);
+let o={d:0};L.forEach(g=>Q.forEach(i=>{const d=Math.abs(g.q[i]-A[i]);if(d>o.d)o={d,g,i}}));if(o.d>=6)P.push(`Khác biệt lớn nhất: Q${o.i+1} trận gặp ${nm(o.g.o)} ngày ${dm(key(o.g.ms))} ghi ${o.g.q[o.i]} điểm, ${o.g.q[o.i]>A[o.i]?'cao':'thấp'} hơn trung bình ${f(o.d)}.`);
+const d=A[3]-A[0],dn=L.filter(g=>g.q[3]<g.q[0]).length,up=L.filter(g=>g.q[3]>g.q[0]).length;
+P.push(Math.abs(d)<1.5?`Hiệp đầu và hiệp cuối gần như ngang nhau (Q1 ${f(A[0])}, Q4 ${f(A[3])}).`:d<0?`Từ Q1 đến Q4, điểm trung bình giảm ${f(-d)}; ${dn}/${n} trận ghi ở Q4 ít hơn Q1.`:`Từ Q1 đến Q4, điểm trung bình tăng ${f(d)}; ${up}/${n} trận ghi ở Q4 nhiều hơn Q1.`);
+const hh=pick(t,'home'),aw=pick(t,'away');if(hh.length>2&&aw.length>2){const x=Q.map(i=>avg(hh,'q',i)-avg(aw,'q',i)),tt=sum(x),k=x.reduce((b,v,i)=>Math.abs(v)>Math.abs(x[b])?i:b,0);
+P.push(`Sân nhà và sân khách (${hh.length} trận mỗi bên${aw.length!==hh.length?` / ${aw.length}`:''}, chỉ tính bốn hiệp): ${Math.abs(tt)<2?'gần như không chênh lệch':`ghi ${tt>0?'nhiều':'ít'} hơn ${f(Math.abs(tt))} điểm khi chơi sân nhà`}; lệch rõ nhất ở Q${k+1} (${f(avg(hh,'q',k))} so với ${f(avg(aw,'q',k))}).`)}
+return P.map(x=>`<p>${x}</p>`).join('')};
+const drawChart=()=>{const L=[cur.a,cur.h].map(t=>pick(t,mode[t]||'all')),C=['var(--a)','var(--b)'];document.querySelectorAll('#side button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===side));
+$('chart').innerHTML=L.some(x=>!x.length)?'<p class="s">Chưa đủ dữ liệu mùa này.</p>':`<p class="lg">${[cur.a,cur.h].map((t,i)=>`<span><i style="background:${C[i]}"></i>${nm(t)}, ${MT[mode[t]||'all'].replace('5',L[i].length)}</span>`).join('')}</p><div class="ch">${Q.map(i=>`<div><div class="p">${L.map((x,j)=>{const v=avg(x,side,i);return `<span style="height:${Math.min(86,v/45*100)}%;background:${C[j]}"><em>${f(v)}</em></span>`}).join('')}</div>Q${i+1}</div>`).join('')}</div>`};
+const drawTeams=()=>{$('teams').innerHTML=[cur.a,cur.h].map(t=>{const m=mode[t]||'all',L=pick(t,m),w=L.filter(g=>sum(g.q)>sum(g.r)).length;
+return `<article><div class="tm">${bd(t)}<div><h3>${nm(t)}</h3><p class="s">${MT[m]}: thắng ${w}, thua ${L.length-w}${L.length<5?` (mùa này mới có ${L.length} trận)`:''}</p></div></div><div class="seg" role="group" aria-label="Chế độ của ${nm(t)}">${Object.keys(MODE).map(k=>`<button id="m-${t}-${k}" data-t="${t}" data-m="${k}" aria-pressed="${k===m}">${MODE[k]}</button>`).join('')}</div>${L.map(table).join('')}${L.length?means(L):''}<div class="note"><h4>Nhận xét từ ${L.length} trận này</h4>${notes(t,L,m)}</div></article>`}).join('')};
+const drawH2H=()=>{const e=$('h2h');if(!H){e.innerHTML='<h2>Lịch sử đối đầu</h2><p class="s">'+(H===false?'Không tải được lịch sử đối đầu. Hãy tải lại trang.':'Đang tải…')+'</p>';return}
+const a=cur.a,h=cur.h,all=[...H,...S].filter(g=>g.a===a&&g.h===h||g.a===h&&g.h===a).sort((x,y)=>y.ms-x.ms).map(g=>view(g,a)),L=all.slice(0,more),w=L.filter(g=>sum(g.q)>sum(g.r)).length;
+e.innerHTML=!all.length?'<h2>Lịch sử đối đầu</h2><p class="s">Chưa có trận nào trong dữ liệu từ mùa 2021–22.</p>':`<h2>Lịch sử đối đầu</h2><p class="big" style="font-size:24px;margin-top:10px">${nm(a)} ${w} – ${L.length-w} ${nm(h)}</p><div class="sc"><i style="flex:${w};background:var(--a)"></i><i style="flex:${L.length-w};background:var(--b)"></i></div><p class="s">${L.length} lần gặp gần nhất, trong tổng số ${all.length} trận từ mùa 2021–22.</p>${means(L,nm(a),nm(h))}<div class="two" style="gap:0 32px">${L.map(table).join('')}</div>${all.length>more?`<button id="more" style="margin-top:16px">Xem thêm ${Math.min(5,all.length-more)} trận</button>`:''}`};
+const gid=g=>(g.a+'-'+g.h+'-'+key(g.ms).slice(5).replace('-','')).toLowerCase();
+const show=()=>{const now=Date.now(),t0=key(now),t1=key(now+864e5),days=[...new Set(NX.map(g=>key(g.ms)))].filter(d=>d>=t0).sort();
+if(!days.length){$('hero').innerHTML='';$('up').textContent+=' Chưa có lịch thi đấu mới.';return}
+const hs=NX.find(g=>gid(g)===location.hash.slice(1)&&key(g.ms)>=t0);if(hs)day=key(hs.ms);else if(!days.includes(day))day=days.includes(t1)?t1:days.find(d=>d>t0)||days[0];
+const L=NX.filter(g=>key(g.ms)===day);const nw=hs||L[0];if(!cur||gid(nw)!==gid(cur))more=5;cur=nw;
+$('days').innerHTML=days.map(d=>`<button data-d="${d}" aria-pressed="${d===day}">${d===t0?'Hôm nay':d===t1?'Ngày mai':TH[new Date(d).getUTCDay()]} ${dm(d)}</button>`).join('');
+$('games').innerHTML=L.map(g=>`<button data-g="${gid(g)}" aria-pressed="${g===cur}"><b>${g.a} – ${g.h}</b>${hm(g.ms)}</button>`).join('');
+$('hero').innerHTML=`<div>${bd(cur.a)}<div class="big">${nm(cur.a)}</div><p class="s">${cur.n?'Sân trung lập':'Sân khách'}</p></div><div><div class="t">${hm(cur.ms)}</div><p class="s">${dm(day)}/${day.slice(0,4)}</p></div><div>${bd(cur.h)}<div class="big">${nm(cur.h)}</div><p class="s">${cur.n?'Sân trung lập':'Sân nhà'}</p></div>`;
+const miss=NX.filter(g=>g.ms<cur.ms&&g.ms<now-3*36e5&&[g.a,g.h].some(t=>t===cur.a||t===cur.h));$('warn').hidden=!miss.length;$('warn').textContent=miss.length?`Chưa có điểm của ${miss.map(g=>`${nm(g.a)} – ${nm(g.h)} (${dm(key(g.ms))})`).join(', ')}. Các bảng dưới đây chưa tính ${miss.length>1?'những trận':'trận'} này.`:'';
+drawChart();drawTeams();drawH2H()};
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){day=b.dataset.d;const g=NX.find(x=>key(x.ms)===day);location.hash=gid(g)}};
+$('games').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.g};
+$('side').onclick=e=>{const b=e.target.closest('button');if(b){side=b.dataset.v;drawChart()}};
+$('teams').onclick=e=>{const b=e.target.closest('[data-m]');if(b){mode[b.dataset.t]=b.dataset.m;const id=b.id;drawChart();drawTeams();$(id).focus({preventScroll:true})}};
+$('h2h').onclick=e=>{if(e.target.id==='more'){more+=5;drawH2H()}};
+const J=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),good=r=>ok(r[1])&&ok(r[2]);
+const load=()=>J('season.json').then(d=>{S=d.games.filter(good).map(G);NX=d.next.filter(good).map(r=>({ms:Date.parse(r[0]),a:r[1],h:r[2],n:r[3]}));const u=Date.parse(d.updated);$('up').textContent=`Dữ liệu cập nhật lúc ${full(u)}.${Date.now()-u>30*36e5?' Dữ liệu đã cũ hơn 30 giờ, hãy kiểm tra tác vụ cập nhật.':''}`;show()});
+let seen=Date.now(),k=key(seen);
+load().then(()=>{addEventListener('hashchange',show);J('history.json').then(h=>{H=h.filter(good).map(G)}).catch(()=>{H=false}).then(()=>cur&&drawH2H())}).catch(()=>{$('up').textContent='Không tải được dữ liệu. Hãy tải lại trang.'});
+// Mở lại app: sang ngày mới thì về "Ngày mai", quá 15 phút thì lấy dữ liệu mới
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const n=Date.now(),d=k!==key(n);if(!d&&n-seen<9e5)return;seen=n;if(d){k=key(n);day=null;history.replaceState(null,'',location.pathname)}load().catch(()=>{if(d&&S)show()})});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
